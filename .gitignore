@@ -4,3 +4,5 @@ __pycache__/
 venv/
 checkpoints/
 data/conversations.jsonl
+data/coqa-*.jsonl
+data/downloads/

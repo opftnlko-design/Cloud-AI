@@ -28,6 +28,22 @@ Create `data/conversations.jsonl` with one JSON object per line. Each object nee
 
 A small example file is included at `data/conversations.example.jsonl`. For useful results, use a much larger, varied, high-quality dataset. Check the dataset's license, privacy, and usage terms before training. You can prepare examples from public-domain or appropriately licensed material, or generate/curate training examples with another model offline. Only the resulting text is used here: Cloud does not load or call that model when chatting.
 
+### Download a larger conversational dataset
+
+The optional CoQA helper downloads the official training JSON and converts it into Cloud's JSONL format. By default it keeps only the Wikipedia-source stories to avoid silently mixing the dataset's different source corpora:
+
+```bash
+python scripts/download_coqa.py
+```
+
+This writes `data/coqa-wikipedia.jsonl` and caches the original download under `data/downloads/`. To train on it:
+
+```bash
+python train.py --data data/coqa-wikipedia.jsonl --out checkpoints/cloud-coqa.pt --steps 5000
+```
+
+The helper does not download data during training or chat. Review `data/ATTRIBUTION.md` and the current dataset/source terms before using or redistributing the resulting model. Other CoQA sources can have different terms; use `--sources` only after checking those terms. The default story excerpt is 800 characters around the annotated answer where possible; use `--context-chars` to adjust it. This is a question-answer dataset, not a polished general-assistant dialogue corpus, and will not by itself make this small model a capable general assistant.
+
 ## Train Cloud from scratch
 
 ```bash
@@ -64,4 +80,5 @@ The chat program loads only the local checkpoint and PyTorch. It does not connec
 - `cloud_ai.py` — model, byte encoding, sampling, and checkpoint loading
 - `train.py` — training command
 - `chat.py` — interactive local chat
+- `scripts/download_coqa.py` — optional CoQA download and conversion helper
 - `data/conversations.example.jsonl` — tiny example dataset (for smoke testing only)
